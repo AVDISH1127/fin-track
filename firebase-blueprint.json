@@ -1,0 +1,153 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated FinTrack user profile and monthly budget limit preferences.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID matching the document path."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Display name shown in the profile drawer (1-80 characters)."
+        },
+        "email": {
+          "type": "string",
+          "description": "Optional user email address (0-120 characters)."
+        },
+        "monthlyBudgetLimit": {
+          "type": "number",
+          "description": "Monthly spending limit in the configured currency (>0 and <=10000000)."
+        },
+        "currencySymbol": {
+          "type": "string",
+          "description": "Currency symbol prefix such as ₹ (1-5 characters)."
+        },
+        "seededDemoData": {
+          "type": "boolean",
+          "description": "Whether initial sample October/September ledger records were seeded once."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on creation (immutable)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on every write."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "monthlyBudgetLimit",
+        "currencySymbol",
+        "seededDemoData",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "An individual expense transaction in the user's FinTrack ledger.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID matching the parent user path."
+        },
+        "merchant": {
+          "type": "string",
+          "description": "Merchant or payee name (1-100 characters)."
+        },
+        "amount": {
+          "type": "number",
+          "description": "Positive expense amount (>0 and <=10000000)."
+        },
+        "category": {
+          "type": "string",
+          "description": "Expense category label (1-40 characters)."
+        },
+        "paymentMethod": {
+          "type": "string",
+          "description": "Payment instrument label such as Visa *4821 (1-60 characters)."
+        },
+        "statusTag": {
+          "type": "string",
+          "description": "Reconciliation or badge tag such as Cleared, Recurring, HSA Tagged (1-30 characters)."
+        },
+        "monthKey": {
+          "type": "string",
+          "description": "YYYY-MM month bucket key such as 2024-10."
+        },
+        "dateLabel": {
+          "type": "string",
+          "description": "Human-readable group header label such as Today, Oct 24 (1-40 characters)."
+        },
+        "timeLabel": {
+          "type": "string",
+          "description": "Formatted time label such as 08:42 AM (1-20 characters)."
+        },
+        "occurredAtMillis": {
+          "type": "integer",
+          "description": "Epoch milliseconds of the transaction for deterministic chronological ordering."
+        },
+        "taxDeductible": {
+          "type": "boolean",
+          "description": "Whether the expense is marked tax deductible or HSA eligible."
+        },
+        "recurring": {
+          "type": "boolean",
+          "description": "Whether the expense repeats monthly."
+        },
+        "note": {
+          "type": "string",
+          "description": "Optional transaction memo (0-300 characters)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on creation (immutable)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on every write."
+        }
+      },
+      "required": [
+        "userId",
+        "merchant",
+        "amount",
+        "category",
+        "paymentMethod",
+        "statusTag",
+        "monthKey",
+        "dateLabel",
+        "timeLabel",
+        "occurredAtMillis",
+        "taxDeductible",
+        "recurring",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "User profile document storing monthly budget limit and seed state, strictly private to owner."
+    },
+    "/users/{userId}/transactions/{transactionId}": {
+      "schema": {
+        "$ref": "#/entities/Transaction"
+      },
+      "description": "User-owned subcollection of financial expense transactions."
+    }
+  }
+}

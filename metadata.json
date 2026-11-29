@@ -1,0 +1,6 @@
+{
+  "name": "FinTrack",
+  "description": "Next-generation expense tracking and financial history app with a sleek Glacier Glass dark interface.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
